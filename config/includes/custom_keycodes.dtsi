@@ -8,6 +8,7 @@
 // #define MCN      LC(LA(RIGHT))      //Mission Control Next Space
 // #define MCP      LC(LA(LEFT))       //Mission Control Previous Space
 
+// Mac Shortcuts
 #define TABN     LS(LG(RBKT))       //Tab next
 #define TABP     LS(LG(LBKT))       //Tab previous
 #define BACK     LG(LBKT)           //Back
@@ -18,6 +19,22 @@
 #define UNDO     RG(Z)              //Undo
 #define QUIT     RG(Q)              //Quit
 #define CLOSE    RG(W)              //Close
+#define SCRN     LG(LS(N4))         //Screen Shot (save)
+#define SCRNC    LC(LG(LS(N4)))     //Screen Shot (save to clipboard)
+#define MUTE     LG(LS(M))          //Mute
+
+// Windows Shortcuts
+#define WTABN     LC(TAB)            //Tab next
+#define WTABP     LS(LC(TAB))        //Tab previous
+#define WBACK     LC(LEFT)           //Back
+#define WFWD      LC(RIGHT)          //Forward
+#define WCOPY     RC(C)              //Copy
+#define WCUT      RC(X)              //Cut
+#define WPASTE    RC(V)              //Paste
+#define WUNDO     RC(Z)              //Undo
+#define WQUIT     RA(F4)             //Quit
+#define WCLOSE    RC(W)              //Close
+#define WSCRN     RG(RS(S))          //Snipping Tool
 
 // Shortcuts
 #define SCRN     LG(LS(N4))         //Screen Shot (save)

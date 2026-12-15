@@ -18,12 +18,14 @@
 #define ___ &trans
 
 // LAYERS
-#define DEF     0
-#define NUM     1
-#define SYM     2
-#define NAV     3
-#define FUNC    4
-// #define MSE     5
+#define DEF(mac)    0
+#define WIN         1
+#define NUM         2
+#define SYM         3
+#define NAV         4
+#define WNAV        5
+#define FUNC        6
+// #define MSE      7
 
 // ZR Includes
 #include "includes/custom_keycodes.dtsi"
@@ -32,6 +34,29 @@
 #include "includes/behaviours.dtsi"
 
 / {
+    macros {
+        // Each macro selects a BT profile AND switches the base layer to match.
+        // NOTE: ZMK does NOT persist the active layer across reboots — on every
+        // power-on it returns to layer 0 (WIN). These macros only switch the
+        // base layer for the current session; re-press the matching macro after
+        // a reboot if you need MAC or plain Colemak.
+        bt_win: bt_win {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings
+                = <&bt BT_SEL 3>
+                , <&to WIN>
+                ;
+        };
+        bt_mac: bt_mac {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings
+                = <&bt BT_SEL 2>
+                , <&to DEF>
+                ;
+        };
+    };
 
     keymap {
         compatible = "zmk,keymap";
@@ -54,6 +79,26 @@
                                             &kp ESC  &lt NAV RET   &lt NUM TAB        &lt_bspc SYM 0   &kp SPACE      &lt_caps_word FUNC 0
             >;
         };
+
+        win_layer {
+            label = "WIN";
+            bindings = <
+//    ╭─────────────┬─────────────┬─────────────┬───────────────┬───────────────┬────────────────╮    ╭─────────────────┬────────────────┬──────────────┬────────────────┬────────────────┬──────────────╮
+//    │     TAB     │      Q      │      W      │    E [HYPER]  │      R        │        T       │    │       Y         │        U       │   I [HYPER]  │        O       │        P       │    BS_DEL    │
+//    ├─────────────┼─────────────┼─────────────┼───────────────┼───────────────┼────────────────┤    ├─────────────────┼────────────────┼──────────────┼────────────────┼────────────────┼──────────────┤
+//    │  LCTRL ESC  │   A [LGUI]  │  S [LALT]   │    D [LCTRL]  │   F [LSHFT]   │        G       │    │       H         │     J [RSHFT]  │   K [RCTRL]  │    L [RALT]    │    ; [RGUI]    │       '      │
+//    ├─────────────┼─────────────┼─────────────┼───────────────┼───────────────┼────────────────|    |─────────────────┼────────────────┼──────────────┼────────────────┼────────────────┼──────────────┤
+//    │    LSHFT    │      Z      │      X      │     C [MEH]   │      V        │        B       │    │       N         │        M       │   , [MEH]    │       .        │        /       │     ENTER    │
+//    ╰─────────────┴─────────────┴─────────────┼───────────────┼───────────────┼────────────────|    |─────────────────┼────────────────┼──────────────┼────────────────┴────────────────┴──────────────╯
+//                                              │      ESC      │    RET [WNAV] │    TAB [NUM]   │    |    BSPC [SYM]   │     SPACE      │ caps_word [FUNC] │
+//                                              ╰───────────────┴───────────────┴────────────────╯    ╰─────────────────┴────────────────┴──────────────╯
+    &kp TAB        &kp Q        &kp W         &hml HYPER E  &kp R                 &kp T       &kp Y   &kp U                &hmr HYPER I    &kp O           &kp P           &bs_del
+    &mt LCTRL ESC  &hml LGUI A  &hml LALT S   &hml LCTRL D  &hml_shift LSHFT F    &kp G       &kp H   &hmr_shift RSHFT J   &hmr RCTRL K    &hmr RALT L     &hmr RGUI SEMI  &kp SQT
+    &kp LSHFT      &kp Z        &kp X         &hml MEH C    &kp V                 &kp B       &kp N   &kp M                &hmr MEH COMMA  &kp DOT         &kp FSLH        &kp RET
+                                            &kp ESC  &lt WNAV RET  &lt NUM TAB        &lt_bspc SYM 0   &kp SPACE      &lt_caps_word FUNC 0
+            >;
+        };
+
 
         num_layer {
             label = "NUM";
@@ -114,11 +159,30 @@
             >;
         };
 
+        wnav_layer {
+            label = "WNAV";
+            bindings = <
+//    ╭──────┬──────┬──────┬──────┬──────┬──────╮    ╭──────┬──────┬──────┬──────┬──────┬──────╮
+//    │      │ QUIT | CLOSE│      │      │      │    │ TABP │ TABN │      │      │      │BS_DEL│
+//    ├──────┼──────┼──────┼──────┼──────┼──────┤    ├──────┼──────┼──────┼──────┼──────┼──────┤
+//    │      │ LGUI | LALT │ LCTRL│ LSHFT│ SCRNC│    │ LEFT │ DOWN │  UP  │ RIGHT│      │      |
+//    ├──────┼──────┼──────┼──────┼──────┼──────|    |──────┼──────┼──────┼──────┼──────┼──────┤
+//    │      │ UNDO │ CUT  │ COPY │ PASTE│ SCRN │    │ HOME │ PGDN │ PGUP │  END │      │      │
+//    ╰──────┴──────┴──────┼──────┼──────┼──────|    |──────┼──────┼──────┼──────┴──────┴──────╯
+//                         │      │      │      │    | BACK │ FWD  │      │
+//                         ╰──────┴──────┴──────╯    ╰──────┴──────┴──────╯
+    ___         &kp WQUIT     &kp WCLOSE    ___           ___           ___              &kp WTABP        &kp WTABN      ___            ___              ___      &bs_del
+    ___         &kp LGUI      &kp LALT      &kp LCTRL     &kp LSHFT     &kp WSCRN        &mt_home 0 LEFT  &kp DOWN       &kp UP         &mt_end 0 RIGHT  ___      ___
+    ___         &kp WUNDO     &kp WCUT      &kp WCOPY     &kp WPASTE    ---              &kp HOME         &kp PG_DN      &kp PG_UP      &kp END          ___      ___
+                                            ___         ___         ___             &kp BACK       &kp FWD        ___
+            >;
+        };
+
         func_layer {
             label = "FUNC";
             bindings = <
 //    ╭──────┬──────┬──────┬──────┬──────┬──────╮    ╭──────┬──────┬──────┬──────┬──────┬──────╮
-//    │      │ reset│ bootl│      │      │      │    │      │  F7  │  F8  │  F9  │  F10 │      │
+//    │      │ reset│ bootl│      │      │BT CLR ALL││      │  F7  │  F8  │  F9  │  F10 │      │
 //    ├──────┼──────┼──────┼──────┼──────┼──────┤    ├──────┼──────┼──────┼──────┼──────┼──────┤
 //    │      │ BT 0 │ BT 1 │ BT 2 │ BT 3 │BT CLR│    │      │  F4  │  F5  │  F6  │  F11 │      |
 //    ├──────┼──────┼──────┼──────┼──────┼──────|    |──────┼──────┼──────┼──────┼──────┼──────┤
@@ -127,8 +191,8 @@
 //                         │      │      │      │    |      |      │      │
 //                         ╰──────┴──────┴──────╯    ╰──────┴──────┴──────╯
 
-    ___     &sys_reset     &bootloader    ___            ___            ___              ___     &kp F7     &kp F8     &kp F9     &kp F10     ___
-    ___     &bt BT_SEL 0   &bt BT_SEL 1   &bt BT_SEL 2   &bt BT_SEL 3   &bt BT_CLR       ___     &kp F4     &kp F5     &kp F6     &kp F11     ___
+    ___     &sys_reset     &bootloader    ___            ___            &bt BT_CLR_ALL   ___     &kp F7     &kp F8     &kp F9     &kp F10     ___
+    ___     &bt BT_SEL 0   &bt BT_SEL 1   &bt_mac        &bt_win        &bt BT_CLR       ___     &kp F4     &kp F5     &kp F6     &kp F11     ___
     ___     ___            ___            ___            ___            ___              ___     &kp F1     &kp F2     &kp F3     &kp F12     ___
                                                              ___     ___     ___            ___     ___    ___
             >;
