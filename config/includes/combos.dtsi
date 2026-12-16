@@ -68,43 +68,43 @@
 
         /* Horizontal combos - left hand */
 
-        COMBO(esc,   COMBO_TERM_FAST, 1 2,   &kp ESC,    DEF)
-        COMBO(ret,   COMBO_TERM_FAST, 2 3,   &kp RETURN, DEF)
+        COMBO(esc,   COMBO_TERM_FAST, 1 2,   &kp ESC,    DEF WIN)
+        COMBO(ret,   COMBO_TERM_FAST, 2 3,   &kp RETURN, DEF WIN)
 
-        COMBO(tab,   COMBO_TERM_FAST, 14 15, HRC_TAB,    DEF NAV NUM)
+        COMBO(tab,   COMBO_TERM_FAST, 14 15, HRC_TAB,    DEF WIN NAV WNAV NUM)
 
-        COMBO(cut,   COMBO_TERM_FAST, 26 28, &kp LG(X),  DEF)
-        COMBO(copy,  COMBO_TERM_FAST, 26 27, &kp LG(C),  DEF)
-        COMBO(paste, COMBO_TERM_FAST, 27 28, &kp LG(V),  DEF)
+        COMBO(cut,   COMBO_TERM_FAST, 26 28, &kp LG(X),  DEF WIN)
+        COMBO(copy,  COMBO_TERM_FAST, 26 27, &kp LG(C),  DEF WIN)
+        COMBO(paste, COMBO_TERM_FAST, 27 28, &kp LG(V),  DEF WIN)
 
         /* Horizontal combos - right hand */
 
-        COMBO(ent,   COMBO_TERM_FAST, 6 7,   &kp RETURN, DEF)
-        COMBO(lbkt,  COMBO_TERM_FAST, 7 8,   &kp LBKT,   DEF)
-        COMBO(rbkt,  COMBO_TERM_FAST, 8 9,   &kp RBKT,   DEF)
-        COMBO(bspc,  COMBO_TERM_FAST, 9 10,  &kp BSPC,   DEF)
-        COMBO(del,   COMBO_TERM_FAST, 19 21, &kp DEL,    DEF NAV NUM)
+        COMBO(ent,   COMBO_TERM_FAST, 6 7,   &kp RETURN, DEF WIN)
+        COMBO(lbkt,  COMBO_TERM_FAST, 7 8,   &kp LBKT,   DEF WIN)
+        COMBO(rbkt,  COMBO_TERM_FAST, 8 9,   &kp RBKT,   DEF WIN)
+        COMBO(bspc,  COMBO_TERM_FAST, 9 10,  &kp BSPC,   DEF WIN)
+        COMBO(del,   COMBO_TERM_FAST, 19 21, &kp DEL,    DEF WIN NAV WNAV NUM)
 
-        COMBO(lpar,  COMBO_TERM_FAST, 19 20, HRC_LPAR,   DEF NAV NUM)
-        COMBO(rpar,  COMBO_TERM_FAST, 20 21, HRC_RPAR,   DEF NAV NUM)
-        COMBO(lbrc,  COMBO_TERM_FAST, 31 32, &kp LBRC,   DEF NAV NUM)
-        COMBO(rbrc,  COMBO_TERM_FAST, 32 33, &kp RBRC,   DEF NAV NUM)
+        COMBO(lpar,  COMBO_TERM_FAST, 19 20, HRC_LPAR,   DEF WIN NAV WNAV NUM)
+        COMBO(rpar,  COMBO_TERM_FAST, 20 21, HRC_RPAR,   DEF WIN NAV WNAV NUM)
+        COMBO(lbrc,  COMBO_TERM_FAST, 31 32, &kp LBRC,   DEF WIN NAV WNAV NUM)
+        COMBO(rbrc,  COMBO_TERM_FAST, 32 33, &kp RBRC,   DEF WIN NAV WNAV NUM)
 
         /* vertical combos left hand */
 
-        COMBO(bang,  COMBO_TERM_SLOW, 1 13,  &kp EXCL,   DEF)
-        COMBO(at,    COMBO_TERM_SLOW, 2 14,  &kp AT,     DEF)
-        COMBO(hash,  COMBO_TERM_SLOW, 3 15,  &kp HASH,   DEF)
-        COMBO(dllr,  COMBO_TERM_SLOW, 4 16,  &kp DLLR,   DEF)
-        COMBO(prcnt, COMBO_TERM_SLOW, 5 17,  &kp PRCNT,  DEF)
+        COMBO(bang,  COMBO_TERM_SLOW, 1 13,  &kp EXCL,   DEF WIN)
+        COMBO(at,    COMBO_TERM_SLOW, 2 14,  &kp AT,     DEF WIN)
+        COMBO(hash,  COMBO_TERM_SLOW, 3 15,  &kp HASH,   DEF WIN)
+        COMBO(dllr,  COMBO_TERM_SLOW, 4 16,  &kp DLLR,   DEF WIN)
+        COMBO(prcnt, COMBO_TERM_SLOW, 5 17,  &kp PRCNT,  DEF WIN)
 
         /* vertical combos right hand */
 
-        COMBO(caret, COMBO_TERM_SLOW, 6 18,  &kp CARET,  DEF)
-        COMBO(amps,  COMBO_TERM_SLOW, 7 19,  &kp AMPS,   DEF)
-        COMBO(star,  COMBO_TERM_SLOW, 8 20,  &kp STAR,   DEF)
-        COMBO(under, COMBO_TERM_SLOW, 18 30, &kp UNDER,  DEF)
-        COMBO(minus, COMBO_TERM_SLOW, 19 31, &kp MINUS,  DEF)
+        COMBO(caret, COMBO_TERM_SLOW, 6 18,  &kp CARET,  DEF WIN)
+        COMBO(amps,  COMBO_TERM_SLOW, 7 19,  &kp AMPS,   DEF WIN)
+        COMBO(star,  COMBO_TERM_SLOW, 8 20,  &kp STAR,   DEF WIN)
+        COMBO(under, COMBO_TERM_SLOW, 18 30, &kp UNDER,  DEF WIN)
+        COMBO(minus, COMBO_TERM_SLOW, 19 31, &kp MINUS,  DEF WIN)
 
     };
 };
