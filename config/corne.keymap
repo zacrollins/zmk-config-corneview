@@ -30,16 +30,16 @@
 // ZR Includes
 #include "includes/custom_keycodes.dtsi"
 #include "includes/settings.dtsi"
-#include "includes/combos.dtsi"
+// #include "includes/combos.dtsi"
 #include "includes/behaviours.dtsi"
 
 / {
     macros {
         // Each macro selects a BT profile AND switches the base layer to match.
         // NOTE: ZMK does NOT persist the active layer across reboots — on every
-        // power-on it returns to layer 0 (WIN). These macros only switch the
+        // power-on it returns to layer 0 (DEF). These macros only switch the
         // base layer for the current session; re-press the matching macro after
-        // a reboot if you need MAC or plain Colemak.
+        // a reboot if you need WIN.
         bt_win: bt_win {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
