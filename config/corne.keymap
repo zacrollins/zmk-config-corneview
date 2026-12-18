@@ -164,8 +164,8 @@
 //                         │      │      │      │    | BACK │ FWD  │      │
 //                         ╰──────┴──────┴──────╯    ╰──────┴──────┴──────╯
     ___         &kp WQUIT     &kp WCLOSE    ___           ___           ___              &kp WTABP        &kp WTABN      ___            ___              ___      &bs_del
-    ___         &kp LGUI      &kp LALT      &kp LCTRL     &kp LSHFT     &kp WSCRN        &mt_home 0 LEFT  &kp DOWN       &kp UP         &kp RIGHT        ___      ___
-    ___         &kp WUNDO     &kp WCUT      &kp WCOPY     &kp WPASTE    ---              &kp HOME         &kp PG_DN      &kp PG_UP      &kp END          ___      ___
+    ___         &kp LGUI      &kp LALT      &kp LCTRL     &kp LSHFT     &kp WSCRN        &mt_home 0 LEFT  &kp DOWN       &kp UP         &mt_end 0 RIGHT  ___      ___
+    ___         &kp WUNDO     &kp WCUT      &kp WCOPY     &kp WPASTE    ___              &kp HOME         &kp PG_DN      &kp PG_UP      &kp END          ___      ___
                                             ___         ___         ___             &kp BACK       &kp FWD        ___
             >;
         };
