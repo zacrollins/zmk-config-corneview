@@ -18,7 +18,7 @@
 #define ___ &trans
 
 // LAYERS
-#define DEF(mac)    0
+#define DEF         0   //mac
 #define WIN         1
 #define NUM         2
 #define SYM         3
